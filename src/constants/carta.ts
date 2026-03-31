@@ -9,3 +9,5 @@ export const CLASSES: ClasseCarta[] = [
 ];
 
 export const TIPOS: TipoCarta[] = ["MAGIA", "CRIATURA"];
+
+export const CARTAS_KEY = "cartas";
