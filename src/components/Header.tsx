@@ -1,14 +1,21 @@
 import { useState } from "react";
 import { useCartas } from "../hooks/useCartas";
+import { useToast } from "../contexts/ToastContext";
 import { CartaForm } from "./CartaForm";
 import { Dialog } from "./Dialog";
 
 export const Header = () => {
   const { criarCarta } = useCartas();
+  const { showToast } = useToast();
   const [modalOpen, setModalOpen] = useState(false);
 
   const handleCriarCarta = (novaCarta: Parameters<typeof criarCarta>[0]) => {
     criarCarta(novaCarta);
+    showToast({
+      title: "Carta criada",
+      description: `${novaCarta.nome} foi adicionada ao deck.`,
+      variant: "success",
+    });
     setModalOpen(false);
   };
 

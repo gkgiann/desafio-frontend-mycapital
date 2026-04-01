@@ -1,16 +1,43 @@
 import { useState } from "react";
 import { CLASSES, TIPOS } from "./constants/carta";
 import { useCartas } from "./hooks/useCartas";
-import type { ClasseCarta, FiltrosCartas, TipoCarta } from "./types/carta";
+import { useToast } from "./contexts/ToastContext";
+import type {
+  CartaForm,
+  ClasseCarta,
+  FiltrosCartas,
+  TipoCarta,
+} from "./types/carta";
 import { Header } from "./components/Header";
 import { ButtonFilter } from "./components/ButtonFilter";
 import { Card } from "./components/Card";
 
 function App() {
   const { cartas, editarCarta, excluirCarta } = useCartas();
+  const { showToast } = useToast();
 
-  const handleEditarCarta = (id: number, cartaAtualizada: any) => {
+  const handleEditarCarta = (id: number, cartaAtualizada: CartaForm) => {
     editarCarta(id, { ...cartaAtualizada, id });
+
+    showToast({
+      title: "Carta atualizada",
+      description: `${cartaAtualizada.nome} foi atualizada com sucesso.`,
+      variant: "success",
+    });
+  };
+
+  const handleExcluirCarta = (id: number) => {
+    const carta = cartas.find((item) => item.id === id);
+
+    excluirCarta(id);
+
+    showToast({
+      title: "Carta removida",
+      description: carta
+        ? `${carta.nome} foi removida do deck.`
+        : "A carta foi removida do deck.",
+      variant: "info",
+    });
   };
 
   const [filtros, setFiltros] = useState<FiltrosCartas>({
@@ -140,7 +167,7 @@ function App() {
                   key={carta.id}
                   carta={carta}
                   onEditar={handleEditarCarta}
-                  onExcluir={excluirCarta}
+                  onExcluir={handleExcluirCarta}
                 />
               ))}
             </div>
