@@ -19,6 +19,6 @@ export interface Carta {
 
 export interface FiltrosCartas {
   nome: string;
-  classes: Array<ClasseCarta | "TODAS">;
-  tipos: Array<TipoCarta | "TODOS">;
+  classes: Array<ClasseCarta>;
+  tipos: Array<TipoCarta>;
 }

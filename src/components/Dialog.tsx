@@ -1,5 +1,6 @@
 import * as DialogRadix from "@radix-ui/react-dialog";
 import type { ReactNode } from "react";
+import { Button } from "./Button";
 
 type DialogProps = {
   triggerText: string;
@@ -17,12 +18,7 @@ export function Dialog({
   return (
     <DialogRadix.Root>
       <DialogRadix.Trigger asChild>
-        <button
-          className="cursor-pointer rounded-lg bg-purple-900 px-4 py-2.5 text-sm font-semibold text-purple-50 transition hover:bg-purple-800"
-          type="button"
-        >
-          {triggerText}
-        </button>
+        <Button variant="primary">{triggerText}</Button>
       </DialogRadix.Trigger>
 
       <DialogRadix.Portal>
@@ -39,16 +35,12 @@ export function Dialog({
             </DialogRadix.Description>
           ) : null}
 
-          <div className="mt-4 text-purple-800">{children}</div>
+          <div className="my-4 text-purple-800">{children}</div>
 
           <DialogRadix.Close asChild>
-            <button
-              className="mt-4 cursor-pointer rounded-lg bg-gray-200 px-3 py-2 text-sm text-gray-900 transition hover:bg-gray-300"
-              type="button"
-              aria-label="Fechar"
-            >
+            <Button variant="outlined" aria-label="Fechar">
               Fechar
-            </button>
+            </Button>
           </DialogRadix.Close>
         </DialogRadix.Content>
       </DialogRadix.Portal>

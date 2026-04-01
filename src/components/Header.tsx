@@ -5,7 +5,7 @@ export const Header = () => {
     <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
-          <h1 className="font-exo2 font-bold text-2xl tracking-tight md:text-3xl">
+          <h1 className="font-exo2 font-bold text-2xl md:text-3xl">
             Gerenciador de cartas
           </h1>
           <p className="mt-1 text-sm text-purple-600">
