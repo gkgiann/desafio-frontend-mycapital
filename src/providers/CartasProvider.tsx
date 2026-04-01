@@ -1,25 +1,9 @@
-import {
-  createContext,
-  useContext,
-  useEffect,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { cartasService } from "../services/carta";
 import type { Carta, CartaForm } from "../types/carta";
+import { CartasContext } from "../contexts/CartasContext";
 
 const gerarId = () => Date.now();
-
-type CartasContextValue = {
-  cartas: Carta[];
-  criarCarta: (novaCarta: CartaForm) => void;
-  editarCarta: (id: number, cartaAtualizada: Carta) => void;
-  excluirCarta: (id: number) => void;
-  limparCartas: () => void;
-};
-
-const CartasContext = createContext<CartasContextValue | undefined>(undefined);
 
 export function CartasProvider({ children }: { children: ReactNode }) {
   const [cartas, setCartas] = useState<Carta[]>(() =>
@@ -61,14 +45,4 @@ export function CartasProvider({ children }: { children: ReactNode }) {
   return (
     <CartasContext.Provider value={value}>{children}</CartasContext.Provider>
   );
-}
-
-export function useCartasContext() {
-  const context = useContext(CartasContext);
-
-  if (!context) {
-    throw new Error("useCartasContext deve ser usado dentro de CartasProvider");
-  }
-
-  return context;
 }

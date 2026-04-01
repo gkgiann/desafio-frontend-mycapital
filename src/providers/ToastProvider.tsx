@@ -1,19 +1,10 @@
 import * as Toast from "@radix-ui/react-toast";
+import { useMemo, useState, type ReactNode } from "react";
 import {
-  createContext,
-  useContext,
-  useMemo,
-  useState,
-  type ReactNode,
-} from "react";
-
-type ToastVariant = "success" | "info" | "error";
-
-type ToastPayload = {
-  title: string;
-  description?: string;
-  variant?: ToastVariant;
-};
+  ToastContext,
+  type ToastPayload,
+  type ToastVariant,
+} from "../contexts/ToastContext";
 
 type ToastState = {
   open: boolean;
@@ -22,17 +13,11 @@ type ToastState = {
   variant: ToastVariant;
 };
 
-type ToastContextValue = {
-  showToast: (payload: ToastPayload) => void;
-};
-
 const toastVariantClasses: Record<ToastVariant, string> = {
   success: "border-emerald-200 bg-emerald-50 text-emerald-900",
   info: "border-slate-200 bg-white text-slate-900",
   error: "border-red-200 bg-red-50 text-red-900",
 };
-
-const ToastContext = createContext<ToastContextValue | undefined>(undefined);
 
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toast, setToast] = useState<ToastState>({
@@ -76,14 +61,4 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       </Toast.Provider>
     </ToastContext.Provider>
   );
-}
-
-export function useToast() {
-  const context = useContext(ToastContext);
-
-  if (!context) {
-    throw new Error("useToast deve ser usado dentro de ToastProvider");
-  }
-
-  return context;
 }

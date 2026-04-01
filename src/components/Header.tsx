@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useCartas } from "../hooks/useCartas";
-import { useToast } from "../contexts/ToastContext";
+import { useToast } from "../hooks/useToast";
 import { CartaForm } from "./CartaForm";
 import { Dialog } from "./Dialog";
 
