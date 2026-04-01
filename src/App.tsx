@@ -9,6 +9,10 @@ import { Card } from "./components/Card";
 function App() {
   const { cartas, editarCarta, excluirCarta } = useCartas();
 
+  const handleEditarCarta = (id: number, cartaAtualizada: any) => {
+    editarCarta(id, { ...cartaAtualizada, id });
+  };
+
   const [filtros, setFiltros] = useState<FiltrosCartas>({
     nome: "",
     tipos: [],
@@ -76,7 +80,7 @@ function App() {
               <input
                 id="busca-nome"
                 className="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm outline-none ring-0 transition placeholder:text-purple-400 focus:border-purple-400"
-                placeholder="Ex.: Bola de Fogo"
+                placeholder="Ex.: Ragnaros, o Senhor do Fogo"
                 value={filtros.nome}
                 onChange={(event) =>
                   setFiltros({ ...filtros, nome: event.target.value })
@@ -135,7 +139,7 @@ function App() {
                 <Card
                   key={carta.id}
                   carta={carta}
-                  onEditar={editarCarta}
+                  onEditar={handleEditarCarta}
                   onExcluir={excluirCarta}
                 />
               ))}

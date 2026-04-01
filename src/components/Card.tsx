@@ -1,16 +1,26 @@
+import { useState } from "react";
 import { Button } from "./Button";
 import { Dialog } from "./Dialog";
+import { CartaForm } from "./CartaForm";
 import type { Carta } from "../types/carta";
+import type { CartaForm as CartaFormType } from "../types/carta";
 
 type CardProps = {
-  carta: Carta;
-  onEditar: (id: number, carta: Carta) => void;
+  carta: Carta & { id: number };
+  onEditar: (id: number, cartaAtualizada: CartaFormType) => void;
   onExcluir: (id: number) => void;
 };
 
 export function Card({ carta, onEditar, onExcluir }: CardProps) {
+  const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+
+  const handleEditar = (values: CartaFormType) => {
+    onEditar(carta.id, values);
+    setIsEditModalOpen(false);
+  };
+
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+    <div className="h-full rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md flex flex-col">
       <div className="flex items-start justify-between gap-3">
         <h2 className="font-exo2 font-bold text-lg leading-tight">
           {carta.nome}
@@ -37,15 +47,19 @@ export function Card({ carta, onEditar, onExcluir }: CardProps) {
         </span>
       </div>
 
-      <div className="mt-4 flex items-center gap-2">
+      <div className="mt-auto pt-4 flex items-center gap-2">
         <Dialog
           triggerText="Editar"
           title={`Editar: ${carta.nome}`}
-          description="Formulario de edicao sera adicionado na proxima etapa."
+          open={isEditModalOpen}
+          setModalOpen={setIsEditModalOpen}
         >
-          <p className="text-sm text-purple-700">
-            Aqui voce pode conectar o formulario para atualizar a carta.
-          </p>
+          <CartaForm
+            cartaSelecionada={carta}
+            onSubmit={handleEditar}
+            buttonLabel="Salvar mudanças"
+            onSuccess={() => setIsEditModalOpen(false)}
+          />
         </Dialog>
 
         <Button

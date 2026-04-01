@@ -7,13 +7,13 @@ import {
   type ReactNode,
 } from "react";
 import { cartasService } from "../services/carta";
-import type { Carta } from "../types/carta";
+import type { Carta, CartaForm } from "../types/carta";
 
 const gerarId = () => Date.now();
 
 type CartasContextValue = {
   cartas: Carta[];
-  criarCarta: (novaCarta: Omit<Carta, "id">) => void;
+  criarCarta: (novaCarta: CartaForm) => void;
   editarCarta: (id: number, cartaAtualizada: Carta) => void;
   excluirCarta: (id: number) => void;
   limparCartas: () => void;
@@ -30,7 +30,7 @@ export function CartasProvider({ children }: { children: ReactNode }) {
     cartasService.salvarCartas(cartas);
   }, [cartas]);
 
-  const criarCarta = (novaCarta: Omit<Carta, "id">) => {
+  const criarCarta = (novaCarta: CartaForm) => {
     const carta = { ...novaCarta, id: gerarId() };
 
     setCartas((estado) => [...estado, carta]);

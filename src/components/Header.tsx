@@ -1,6 +1,17 @@
+import { useState } from "react";
+import { useCartas } from "../hooks/useCartas";
+import { CartaForm } from "./CartaForm";
 import { Dialog } from "./Dialog";
 
 export const Header = () => {
+  const { criarCarta } = useCartas();
+  const [modalOpen, setModalOpen] = useState(false);
+
+  const handleCriarCarta = (novaCarta: Parameters<typeof criarCarta>[0]) => {
+    criarCarta(novaCarta);
+    setModalOpen(false);
+  };
+
   return (
     <header className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm md:p-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
@@ -16,11 +27,13 @@ export const Header = () => {
         <Dialog
           triggerText="+ Nova carta"
           title="Nova carta"
-          description="Formulario de criacao sera adicionado na proxima etapa."
+          open={modalOpen}
+          setModalOpen={setModalOpen}
         >
-          <p className="text-sm text-purple-700">
-            Este dialog esta pronto para receber o formulario de cadastro.
-          </p>
+          <CartaForm
+            onSubmit={handleCriarCarta}
+            onSuccess={() => setModalOpen(false)}
+          />
         </Dialog>
       </div>
     </header>
