@@ -1,1 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Exo 2:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
+
+:root {
+  --font-exo2: "Exo 2", serif;
+}
+
+.font-exo2 {
+  font-family: var(--font-exo2);
+}
